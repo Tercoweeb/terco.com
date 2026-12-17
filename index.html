@@ -2294,6 +2294,145 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 @media (prefers-reduced-motion: reduce) {
   .reveal { transition: none !important; opacity: 1 !important; transform: none !important; }
 }
+
+/* =============================================
+   HOME — VÍDEO DE FONDO (primera pantalla)
+   ============================================= */
+.home { padding-top: 0 !important; }
+/* Primera pantalla: siempre ocupa el alto completo de la pantalla,
+   aunque se cierre la newsletter. El contenido va centrado encima. */
+.home__hero {
+  position: relative; z-index: 1; align-self: stretch;
+  margin-left: calc(-50 * var(--vw, 1vw) + 50%); margin-right: calc(-50 * var(--vw, 1vw) + 50%);
+  /* En pantallas horizontales es más alta que la pantalla (hasta 1,3
+     veces) para que se vea más vídeo de lado a lado sin recortarlo tanto */
+  min-height: 100vh; min-height: max(100svh, min(100vw, 130svh));
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: max(130px, calc(50svh - 230px)) 16px 64px; text-align: center;
+}
+.home__hero > *:not(.home__video) { position: relative; z-index: 1; }
+.home > *:not(.home__hero) { position: relative; z-index: 1; }
+.home__video {
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden; background: var(--negro); pointer-events: none;
+}
+.home__video-el {
+  position: absolute; left: 50%; top: 50%; width: 100%; height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover; opacity: 0; transition: opacity 0.9s ease;
+  filter: contrast(1.05) saturate(0.9);
+}
+.home__video-el.is-visible { opacity: 1; }
+/* Si el vídeo no encaja con la pantalla (p. ej. vídeo vertical en un
+   ordenador), se muestra entero y centrado, sin ampliarlo de más, con
+   una versión difuminada del propio vídeo detrás para rellenar. */
+.home__video-fondo {
+  position: absolute; inset: -40px;
+  background-size: cover; background-position: center;
+  filter: blur(28px) brightness(0.7); transform: translateZ(0);
+  transition: background-image 0.9s ease;
+}
+/* Logo de la home: solo TERCO, grande */
+.home__logo-terco {
+  display: inline-block; width: clamp(280px, 56vw, 860px); height: auto;
+  margin-bottom: clamp(12px, 1.6vw, 24px);
+  filter: drop-shadow(0 4px 24px rgba(0,0,0,0.35));
+}
+/* Velo oscuro para que el logo y los textos se lean; abajo funde a negro */
+.home__video-velo {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.6) 80%, #000 100%);
+}
+.home__newsletter { background: rgba(0,0,0,0.55) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+@media (max-width: 768px) {
+  .home__hero { padding: 90px 16px 40px; justify-content: center; min-height: 100svh; }
+  .home__hero .home__newsletter { margin: 28px auto 0 !important; }
+}
+
+/* =============================================
+   HOME — SLICE SHOP: CAMISETAS TERCO x RICARDO CAVOLO
+   ============================================= */
+.tees {
+  align-self: stretch; margin-top: 0;
+  margin-left: calc(-50 * var(--vw, 1vw) + 50%); margin-right: calc(-50 * var(--vw, 1vw) + 50%);
+  background: var(--negro); color: var(--crema);
+  padding: clamp(64px, 9vw, 120px) 24px; text-align: left;
+  border-top: 1px solid rgba(255,242,210,0.1);
+}
+.tees__inner {
+  max-width: 1180px; margin: 0 auto;
+  display: grid; grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(36px, 6vw, 80px); align-items: center;
+}
+.tees__foto { position: relative; }
+.tees__foto img {
+  width: 100%; height: auto; display: block; aspect-ratio: 1 / 1; object-fit: cover;
+  border: 8px solid var(--crema); border-radius: 6px; transform: rotate(-2.5deg);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  transition: transform 0.5s cubic-bezier(0.22,0.61,0.36,1);
+}
+.tees__foto:hover img { transform: rotate(0deg) scale(1.02); }
+.tees__eyebrow {
+  font-family: var(--fuente-editorial); font-weight: 600; font-size: 1.05rem;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+}
+.tees__eyebrow .promo__tag { background: var(--rojo); }
+.tees__titulo {
+  font-family: var(--fuente-editorial); font-weight: 400;
+  font-size: clamp(3rem, 7vw, 6.2rem); line-height: 0.88;
+  color: var(--crema); letter-spacing: -0.01em; margin-bottom: 20px;
+}
+.tees__x { color: var(--rojo); }
+.tees__sub {
+  font-family: var(--fuente-editorial); font-weight: 500;
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.2;
+  color: rgba(255,242,210,0.75); max-width: 520px;
+}
+.tees__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 32px; }
+.tee { display: flex; flex-direction: column; color: var(--crema); }
+.tee__img {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 4 / 5; overflow: hidden; background: #fff;
+  border-radius: 6px;
+}
+.tee__img img {
+  width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;
+  transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.tee:hover .tee__img img { transform: scale(1.05); }
+.tee__nombre {
+  font-family: var(--fuente-editorial); font-weight: 600; font-size: 1.25rem;
+  margin-top: 10px; line-height: 1.05;
+}
+.tee__precio {
+  align-self: flex-start; margin-top: 6px;
+  border: 1.5px solid var(--crema); border-radius: 999px; padding: 2px 12px;
+  font-family: var(--fuente-editorial); font-weight: 600; font-size: 1rem;
+  transition: background var(--trans), color var(--trans), border-color var(--trans);
+}
+.tee__precio sup { font-size: 0.6em; }
+.tee:hover .tee__precio { background: var(--rojo); border-color: var(--rojo); }
+.tees__cta {
+  display: inline-block; margin-top: 30px; padding: 15px 28px;
+  background: var(--rojo); color: var(--crema) !important;
+  font-family: var(--fuente-display); font-weight: 900; font-size: 0.85rem;
+  text-transform: uppercase; letter-spacing: 0.1em; border-radius: 999px;
+  transition: background var(--trans), color var(--trans), transform var(--trans);
+}
+.tees__cta:hover { background: var(--crema); color: var(--negro) !important; transform: translateY(-2px); }
+@media (max-width: 768px) {
+  .tees { order: 0; }
+  .tees__inner { grid-template-columns: 1fr; }
+  .tees__foto img { max-width: 320px; margin: 0 auto; }
+  .tees__grid { gap: 8px; }
+  .tee__nombre { font-size: 1rem; }
+  .tee__precio { font-size: 0.85rem; padding: 1px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home__video-el { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -2365,12 +2504,27 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
      La caja newsletter se cierra con el botón X.
 -->
 <div id="pag-home" class="pagina pagina--activa home" role="main">
-  <h1 class="home__titulo" style="font-size:0;line-height:0;"><img src="img/logo-200913de16.png" alt="Terco Pizza" style="height:clamp(120px,25vw,260px);width:auto;display:inline-block;margin-bottom:0.1em;"></h1>
+  <!-- ============================================================
+       VÍDEO DE FONDO DE LA HOME
+       Los vídeos están en la carpeta videos/. Se reproducen en orden
+       aleatorio sin repetirse hasta que han salido todos.
+       ✏️ Para añadir o quitar vídeos: edita la lista HOME_VIDEOS
+       al final del archivo (busca "HOME_VIDEOS").
+  ============================================================ -->
+  <div class="home__hero" id="home-hero">
+  <div class="home__video" id="home-video" aria-hidden="true">
+    <div class="home__video-fondo" style="background-image:url('videos/terco-1-fondo.jpg')"></div>
+    <video class="home__video-el is-visible" muted playsinline preload="auto" poster="videos/terco-1.jpg"></video>
+    <video class="home__video-el" muted playsinline preload="auto"></video>
+    <div class="home__video-velo"></div>
+  </div>
+  <h1 class="home__titulo" style="font-size:0;line-height:0;"><img class="home__logo-terco" src="img/logo-terco-crema.png" alt="Terco Pizza" width="1064" height="285"></h1>
   <h2 class="home__claim" style="font-size:0;line-height:0;margin-top:0.3em;"><img src="img/logo-407e7b5a98.png" alt="Our Way or the Highway" style="height:clamp(18px,3.5vw,48px);width:auto;display:inline-block;"></h2>
   <!-- NUEVA PIZZA: pastilla que lleva a la sección de la Straccia-Roni -->
-  <a href="#" class="home__pill" id="home-pill" data-ir="promo-stracciaroni">
+  <!-- Pastilla de la home: lleva a las camisetas Terco x Ricardo Cavolo -->
+  <a href="#" class="home__pill" id="home-pill" data-ir="tees">
     <span class="home__pill-tag" data-i18n="hero_pill_tag">New</span>
-    <span data-i18n-html="hero_pill">Straccia-Roni · Special of the Month&nbsp;→</span>
+    <span data-i18n-html="hero_pill_tees">Terco × Ricardo Cavolo Tees&nbsp;→</span>
   </a>
   <div class="home__newsletter" id="nl-banner">
     <button class="home__nl-cerrar" id="nl-cerrar" aria-label="Cerrar newsletter">x</button>
@@ -2390,6 +2544,43 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
       <button type="submit" class="home__nl-btn" data-i18n="home_nl_btn">Subscribe</button>
     </form>
   </div>
+  </div><!-- /.home__hero -->
+
+  <!-- ============================================================
+       SLICE SHOP — CAMISETAS TERCO x RICARDO CAVOLO
+       ✏️ Las fotos de las camisetas se cargan desde la tienda de
+       Shopify. Si cambias un producto, cambia su href y su src.
+  ============================================================ -->
+  <section class="tees" id="tees" aria-labelledby="tees-titulo">
+    <div class="tees__inner">
+      <div class="tees__foto">
+        <img src="fotos/terco-camiseta-cajas.jpg" alt="Camiseta Terco en la cocina, entre cajas de pizza" loading="lazy" width="1600" height="1600">
+      </div>
+      <div class="tees__texto">
+        <p class="tees__eyebrow"><span class="promo__tag" data-i18n="hero_pill_tag">New</span> <span data-i18n="tees_eyebrow">Slice Shop · Drop 01</span></p>
+        <h2 class="tees__titulo" id="tees-titulo">Terco <span class="tees__x">×</span><br>Ricardo Cavolo</h2>
+        <p class="tees__sub" data-i18n-html="tees_sub">Three tees drawn by Ricardo Cavolo. Limited run — when they're gone, they're gone.</p>
+        <div class="tees__grid">
+          <a class="tee" href="https://tercopizza.myshopify.com/products/terco-x-ricardo-cavolo-city-tee" target="_blank" rel="noopener noreferrer">
+            <span class="tee__img"><img src="https://tercopizza.myshopify.com/cdn/shop/files/IMG_5446.jpg?width=600" alt="Terco x Ricardo Cavolo — City Tee" loading="lazy" onerror="this.onerror=null;this.src='fotos/terco-camiseta-cajas.jpg'"></span>
+            <span class="tee__nombre">City Tee</span>
+            <span class="tee__precio">40<sup>€</sup></span>
+          </a>
+          <a class="tee" href="https://tercopizza.myshopify.com/products/terco-x-ricardo-cavolo-cosmic-tee" target="_blank" rel="noopener noreferrer">
+            <span class="tee__img"><img src="https://tercopizza.myshopify.com/cdn/shop/files/IMG_5447.jpg?width=600" alt="Terco x Ricardo Cavolo — Cosmic Tee" loading="lazy" onerror="this.onerror=null;this.src='fotos/terco-camiseta-cajas.jpg'"></span>
+            <span class="tee__nombre">Cosmic Tee</span>
+            <span class="tee__precio">40<sup>€</sup></span>
+          </a>
+          <a class="tee" href="https://tercopizza.myshopify.com/products/terco-x-ricardo-cavolo-crew-tee" target="_blank" rel="noopener noreferrer">
+            <span class="tee__img"><img src="https://tercopizza.myshopify.com/cdn/shop/files/IMG_5448.jpg?width=600" alt="Terco x Ricardo Cavolo — Crew Tee" loading="lazy" onerror="this.onerror=null;this.src='fotos/terco-camiseta-cajas.jpg'"></span>
+            <span class="tee__nombre">Crew Tee</span>
+            <span class="tee__precio">40<sup>€</sup></span>
+          </a>
+        </div>
+        <a class="tees__cta" href="https://tercopizza.myshopify.com" target="_blank" rel="noopener noreferrer" data-i18n-html="tees_cta">Shop the tees&nbsp;↗</a>
+      </div>
+    </div>
+  </section>
 
   <!-- ============================================================
        ESPECIAL DEL MES — STRACCIA-RONI
@@ -2416,11 +2607,15 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
     </div>
   </section>
 
+
+
   <!-- ============================================================
        MARQUEE — frases del brandbook en loop
   ============================================================ -->
   <div class="home__marquee" aria-hidden="true">
     <div class="home__marquee-track">
+      <span class="home__marquee-item home__marquee-item--hot" data-i18n-html="marquee_tees">Terco&nbsp;×&nbsp;Ricardo&nbsp;Cavolo&nbsp;Tees</span>
+      <span class="home__marquee-dot">✦</span>
       <span class="home__marquee-item home__marquee-item--hot" data-i18n-html="marquee_new">New:&nbsp;Straccia-Roni</span>
       <span class="home__marquee-dot">✦</span>
       <span class="home__marquee-item" data-i18n-html="marquee_1">Fast.&nbsp;Hot.&nbsp;Limited.</span>
@@ -2436,6 +2631,8 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
       <span class="home__marquee-item" data-i18n-html="marquee_6">Our Way or the Highway.</span>
       <span class="home__marquee-dot">✦</span>
       <!-- Duplicado para loop continuo -->
+      <span class="home__marquee-item home__marquee-item--hot" data-i18n-html="marquee_tees">Terco&nbsp;×&nbsp;Ricardo&nbsp;Cavolo&nbsp;Tees</span>
+      <span class="home__marquee-dot">✦</span>
       <span class="home__marquee-item home__marquee-item--hot" data-i18n-html="marquee_new">New:&nbsp;Straccia-Roni</span>
       <span class="home__marquee-dot">✦</span>
       <span class="home__marquee-item" data-i18n-html="marquee_1">Fast.&nbsp;Hot.&nbsp;Limited.</span>
@@ -2462,30 +2659,30 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
     <!-- Foto principal: la pizza, el proceso -->
     <div class="home__foto home__foto--main">
       <img
-        src="img/foto-54452b0e4c.jpg"
-        alt="Pizza in the oven — Terco"
+        src="fotos/terco-compartir.jpg"
+        alt="Sharing a pepperoni pizza — Terco"
         loading="lazy">
       <span class="home__foto-label" data-i18n="home_foto_label">NYC Style · BCN</span>
     </div>
     <!-- Foto 2: la pizza caliente, recién hecha -->
     <div class="home__foto">
       <img
-        src="img/foto-bf73326edb.jpg"
-        alt="NYC style eating — Terco"
+        src="fotos/terco-slices.jpg"
+        alt="Pepperoni slices with hot honey — Terco"
         loading="lazy">
     </div>
     <!-- Foto 3: el slice, el producto -->
     <div class="home__foto">
       <img
-        src="img/foto-ed1567f121.jpg"
-        alt="Craving the slice — Terco"
+        src="fotos/terco-skate-slice.jpg"
+        alt="Slice and skateboard — Terco"
         loading="lazy">
     </div>
     <!-- Foto 4: el ambiente, el espacio -->
     <div class="home__foto">
       <img
-        src="img/foto-8bcc898536.jpg"
-        alt="The sauce, the craft — Terco"
+        src="fotos/terco-skate-caja.jpg"
+        alt="A whole pizza on the go — Terco"
         loading="lazy">
     </div>
   </div>
@@ -2538,8 +2735,8 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 
     <!-- Columna izquierda: teléfono + email -->
     <div class="footer__col footer__col--left">
-      <a href="tel:+34672945400" class="footer__dato">+34 672 945 400</a>
-      <a href="mailto:tercoweb22@gmail.com" class="footer__dato">tercoweb22@gmail.com</a>
+      <a href="tel:+34633765607" class="footer__dato">+34 633 765 607</a>
+      <a href="mailto:mark@terco.pizza" class="footer__dato">mark@terco.pizza</a>
     </div>
 
     <!-- Centro: logo -->
@@ -3034,8 +3231,8 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 
     <!-- Columna izquierda: teléfono + email -->
     <div class="footer__col footer__col--left">
-      <a href="tel:+34672945400" class="footer__dato">+34 672 945 400</a>
-      <a href="mailto:tercoweb22@gmail.com" class="footer__dato">tercoweb22@gmail.com</a>
+      <a href="tel:+34633765607" class="footer__dato">+34 633 765 607</a>
+      <a href="mailto:mark@terco.pizza" class="footer__dato">mark@terco.pizza</a>
     </div>
 
     <!-- Centro: logo -->
@@ -3088,12 +3285,12 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
       <div class="about-pag__fotos">
         <!-- ✏️ Reemplaza por tu foto real: src="fotos/cocina.jpg" -->
         <img class="about-pag__foto1"
-          src="img/foto-56939b3b8a.jpg"
+          src="fotos/terco-alberto-grafiti.jpg"
           alt="Terco Pizza — Barcelona"
           loading="lazy">
         <!-- ✏️ Reemplaza por tu foto real: src="fotos/slice.jpg" -->
         <img class="about-pag__foto2"
-          src="img/foto-42c0b5b14e.jpg"
+          src="fotos/terco-alberto-pizza.jpg"
           alt="Terco Pizza — the experience"
           loading="lazy">
       </div>
@@ -3149,21 +3346,21 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   <div class="about-gallery">
     <div class="about-gallery__foto">
       <img
-        src="img/foto-9c1920eadc.jpg"
+        src="fotos/pizza-terco.jpg"
         alt="Terco Pizza — the atmosphere"
         loading="lazy">
       <span class="about-gallery__label" data-i18n="about_gallery_product">The Product</span>
     </div>
     <div class="about-gallery__foto">
       <img
-        src="img/foto-288b11320a.jpg"
+        src="fotos/pizza-hot-pepperoni.jpg"
         alt="Terco Pizza — NYC counter"
         loading="lazy">
       <span class="about-gallery__label" data-i18n-html="about_gallery_hotfresh">Hot &amp; Fresh</span>
     </div>
     <div class="about-gallery__foto">
       <img
-        src="img/foto-67fe83e97f.jpg"
+        src="fotos/terco-puente.jpg"
         alt="Terco Pizza — the diner"
         loading="lazy">
       <span class="about-gallery__label" data-i18n="about_gallery_space">The Space</span>
@@ -3319,13 +3516,13 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:32px;height:280px;overflow:hidden;">
         <div style="overflow:hidden;position:relative;">
-          <img src="img/foto-0608723796.jpg" alt="Three slices on a car" style="width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(0.85);display:block;">
+          <img src="fotos/pizza-nduja.jpg" alt="'Nduja pizza — Terco" style="width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(0.85);display:block;">
         </div>
         <div style="overflow:hidden;position:relative;">
-          <img src="img/foto-4b2f1ab533.jpg" alt="Grating cheese on pizza" style="width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(0.85);display:block;">
+          <img src="fotos/pizza-vodka.jpg" alt="Vodka pizza — Terco" style="width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(0.85);display:block;">
         </div>
       </div>
-            <p class="about-friends__cta" data-i18n-html="friends_cta">Join the inner circle → tercoweb22@gmail.com</p>
+            <p class="about-friends__cta" data-i18n-html="friends_cta">Join the inner circle → mark@terco.pizza</p>
     </div>
   </div>
 
@@ -3346,8 +3543,8 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 
     <!-- Columna izquierda: teléfono + email -->
     <div class="footer__col footer__col--left">
-      <a href="tel:+34672945400" class="footer__dato">+34 672 945 400</a>
-      <a href="mailto:tercoweb22@gmail.com" class="footer__dato">tercoweb22@gmail.com</a>
+      <a href="tel:+34633765607" class="footer__dato">+34 633 765 607</a>
+      <a href="mailto:mark@terco.pizza" class="footer__dato">mark@terco.pizza</a>
     </div>
 
     <!-- Centro: logo -->
@@ -3457,8 +3654,8 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 
     <!-- Columna izquierda: teléfono + email -->
     <div class="footer__col footer__col--left">
-      <a href="tel:+34672945400" class="footer__dato">+34 672 945 400</a>
-      <a href="mailto:tercoweb22@gmail.com" class="footer__dato">tercoweb22@gmail.com</a>
+      <a href="tel:+34633765607" class="footer__dato">+34 633 765 607</a>
+      <a href="mailto:mark@terco.pizza" class="footer__dato">mark@terco.pizza</a>
     </div>
 
     <!-- Centro: logo -->
@@ -3525,8 +3722,8 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
       <!-- Col 1: Contact -->
       <div>
         <p class="contact-col__titulo" data-i18n-html="contact_col1">Call &amp; Write</p>
-        <a href="tel:+34672945400" class="contact-col__dato">+34 672 945 400</a>
-        <a href="mailto:tercoweb22@gmail.com" class="contact-col__dato">tercoweb22@gmail.com</a>
+        <a href="tel:+34633765607" class="contact-col__dato">+34 633 765 607</a>
+        <a href="mailto:mark@terco.pizza" class="contact-col__dato">mark@terco.pizza</a>
       </div>
 
       <!-- Col 2: Address + map -->
@@ -3604,9 +3801,9 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
         <p data-i18n="contact_form_sub">Events, press, feedback, ideas — we read everything. We just don't promise to agree.</p>
       </div>
       <!--
-        ✏️ FORMULARIO DE CONTACTO — CÓMO CONECTARLO A tercoweb22@gmail.com:
+        ✏️ FORMULARIO DE CONTACTO — CÓMO CONECTARLO A mark@terco.pizza:
         1. Crea una cuenta gratis en https://formspree.io
-        2. Crea un nuevo formulario, indica tercoweb22@gmail.com como email de destino
+        2. Crea un nuevo formulario, indica mark@terco.pizza como email de destino
         3. Copia el "Form Endpoint" (algo como https://formspree.io/f/abc123xy)
         4. Pégalo abajo sustituyendo "TU_FORMSPREE_ID_AQUÍ"
         Con eso, cada envío te llegará directo al correo. No necesitas tocar el JS.
@@ -3710,8 +3907,8 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 
     <!-- Columna izquierda: teléfono + email -->
     <div class="footer__col footer__col--left">
-      <a href="tel:+34672945400" class="footer__dato">+34 672 945 400</a>
-      <a href="mailto:tercoweb22@gmail.com" class="footer__dato">tercoweb22@gmail.com</a>
+      <a href="tel:+34633765607" class="footer__dato">+34 633 765 607</a>
+      <a href="mailto:mark@terco.pizza" class="footer__dato">mark@terco.pizza</a>
     </div>
 
     <!-- Centro: logo -->
@@ -3791,8 +3988,8 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 
     <!-- Columna izquierda: teléfono + email -->
     <div class="footer__col footer__col--left">
-      <a href="tel:+34672945400" class="footer__dato">+34 672 945 400</a>
-      <a href="mailto:tercoweb22@gmail.com" class="footer__dato">tercoweb22@gmail.com</a>
+      <a href="tel:+34633765607" class="footer__dato">+34 633 765 607</a>
+      <a href="mailto:mark@terco.pizza" class="footer__dato">mark@terco.pizza</a>
     </div>
 
     <!-- Centro: logo -->
@@ -3838,7 +4035,7 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 <nav class="barra-movil" aria-label="Quick actions">
   <a href="#" class="barra-movil__btn" data-pagina="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h12v2H3z"/></svg><span data-i18n="bar_menu">Menu</span></a>
   <a href="https://www.google.com/maps/place/Terco+Pizza/@41.3911769,2.1703068,17z" target="_blank" rel="noopener" class="barra-movil__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-i18n="bar_directions">Directions</span></a>
-  <a href="tel:+34672945400" class="barra-movil__btn barra-movil__btn--rojo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-i18n="bar_call">Call</span></a>
+  <a href="tel:+34633765607" class="barra-movil__btn barra-movil__btn--rojo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-i18n="bar_call">Call</span></a>
 </nav>
 
 <!-- === JAVASCRIPT ===
@@ -4071,7 +4268,12 @@ const translations = {
     special_month: 'of the month',
     hero_pill_tag: 'New',
     hero_pill: 'Straccia-Roni · Special of the Month&nbsp;→',
+    hero_pill_tees: 'Terco × Ricardo Cavolo Tees&nbsp;→',
     marquee_new: 'New:&nbsp;Straccia-Roni',
+    marquee_tees: 'Terco&nbsp;×&nbsp;Ricardo&nbsp;Cavolo&nbsp;Tees',
+    tees_eyebrow: 'Slice Shop · Drop 01',
+    tees_sub: 'Three tees drawn by Ricardo Cavolo. Limited run — when they\'re gone, they\'re gone.',
+    tees_cta: 'Shop the tees&nbsp;↗',
     promo_eyebrow: 'Special of the Month',
     promo_base: 'San Marzano tomatoes, mozzarella, Parmigiano Reggiano.',
     promo_slice: 'Slice',
@@ -4168,7 +4370,7 @@ const translations = {
     friend_polaroid_desc: 'Names and faces as part of the space. Recognition as loyalty.',
     friend_afterhours_title: 'After Hours Invites',
     friend_afterhours_desc: "Tastings, DJs, and collab nights. The kind of nights you don't post about.",
-    friends_cta: 'Join the inner circle → tercoweb22@gmail.com',
+    friends_cta: 'Join the inner circle → mark@terco.pizza',
 
     // --- LOCATION ---
     location_address: 'Address',
@@ -4289,7 +4491,12 @@ const translations = {
     special_month: 'del mes',
     hero_pill_tag: 'Nueva',
     hero_pill: 'Straccia-Roni · Especial del Mes&nbsp;→',
+    hero_pill_tees: 'Camisetas Terco × Ricardo Cavolo&nbsp;→',
     marquee_new: 'Nueva:&nbsp;Straccia-Roni',
+    marquee_tees: 'Camisetas&nbsp;Terco&nbsp;×&nbsp;Ricardo&nbsp;Cavolo',
+    tees_eyebrow: 'Slice Shop · Drop 01',
+    tees_sub: 'Tres camisetas dibujadas por Ricardo Cavolo. Edición limitada — cuando se acaban, se acaban.',
+    tees_cta: 'Ver camisetas&nbsp;↗',
     promo_eyebrow: 'Especial del Mes',
     promo_base: 'Tomates San Marzano, mozzarella, Parmigiano Reggiano.',
     promo_slice: 'Porción',
@@ -4386,7 +4593,7 @@ const translations = {
     friend_polaroid_desc: 'Nombres y caras formando parte del espacio. El reconocimiento como fidelidad.',
     friend_afterhours_title: 'Invitaciones After Hours',
     friend_afterhours_desc: 'Catas, DJs y noches de colaboración. El tipo de noches de las que no publicas nada.',
-    friends_cta: 'Únete al círculo interno → tercoweb22@gmail.com',
+    friends_cta: 'Únete al círculo interno → mark@terco.pizza',
 
     // --- LOCATION ---
     location_address: 'Dirección',
@@ -4639,5 +4846,88 @@ if (contactForm) {
 
 </script>
 
+
+<script>
+/* =============================================================
+   VÍDEOS DE FONDO DE LA HOME — orden aleatorio sin repetir
+   Funciona como una "bolsa": se barajan todos, se reproducen uno
+   detrás de otro y, cuando han salido todos, se vuelven a barajar
+   (sin que el primero de la nueva ronda sea el último que salió).
+   ✏️ Para añadir un vídeo: súbelo a videos/ y añádelo a la lista.
+   ============================================================= */
+(function () {
+  var HOME_VIDEOS = ['videos/terco-1.mp4', 'videos/terco-2.mp4', 'videos/terco-3.mp4'];
+  var cont = document.getElementById('home-video');
+  if (!cont) return;
+  var vids = cont.querySelectorAll('video');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return; /* con "reducir movimiento" se queda la imagen fija */
+
+  var bolsa = [], ultimo = null, actual = 0;
+  function barajar() {
+    var a = HOME_VIDEOS.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    if (a.length > 1 && a[0] === ultimo) { var t2 = a[0]; a[0] = a[1]; a[1] = t2; }
+    return a;
+  }
+  function siguiente() {
+    if (!bolsa.length) bolsa = barajar();
+    ultimo = bolsa.shift();
+    return ultimo;
+  }
+  var fondo = cont.querySelector('.home__video-fondo');
+  function preparar(v) {
+    var src = siguiente();
+    v.dataset.fondo = src.replace('.mp4', '-fondo.jpg');
+    v.src = src; v.load();
+  }
+  /* El vídeo siempre va de un extremo a otro de la pantalla (cubre
+     todo el ancho y el alto de la primera pantalla). */
+  function encajar(v) {
+    v.style.width = '100%'; v.style.height = '100%';
+  }
+  function ponerFondo(v) { if (fondo && v.dataset.fondo) fondo.style.backgroundImage = "url('" + v.dataset.fondo + "')"; }
+  for (var k = 0; k < vids.length; k++) {
+    vids[k].addEventListener('loadedmetadata', function () { encajar(this); });
+  }
+  window.addEventListener('resize', function () { encajar(vids[0]); encajar(vids[1]); });
+  function reproducir(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+  window.addEventListener('load', function () { encajar(vids[0]); encajar(vids[1]); });
+  /* Al cerrar la newsletter, la primera pantalla mantiene su tamaño */
+  var hero = document.getElementById('home-hero'), cerrarNl = document.getElementById('nl-cerrar');
+  if (hero && cerrarNl) cerrarNl.addEventListener('click', function () {
+    hero.style.minHeight = hero.offsetHeight + 'px';
+  }, true);
+  window.addEventListener('orientationchange', function () { if (hero) hero.style.minHeight = ''; });
+  /* Si cambia el alto de la primera pantalla (girar el móvil, etc.) */
+  if (window.ResizeObserver) new ResizeObserver(function () { encajar(vids[0]); encajar(vids[1]); }).observe(cont);
+
+  preparar(vids[0]);
+  preparar(vids[1]);
+  vids[0].poster = vids[0].src.replace('.mp4', '.jpg');
+  ponerFondo(vids[0]);
+  reproducir(vids[0]);
+
+  function alTerminar() {
+    var viejo = vids[actual];
+    actual = 1 - actual;
+    var nuevo = vids[actual];
+    reproducir(nuevo);
+    encajar(nuevo);
+    ponerFondo(nuevo);
+    nuevo.classList.add('is-visible');
+    viejo.classList.remove('is-visible');
+    setTimeout(function () { preparar(viejo); }, 1000);
+  }
+  vids[0].addEventListener('ended', alTerminar);
+  vids[1].addEventListener('ended', alTerminar);
+
+  /* Si el usuario cambia de pestaña o de sección, pausamos; al volver, sigue */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) vids[actual].pause(); else reproducir(vids[actual]);
+  });
+})();
+</script>
 </body>
 </html>
